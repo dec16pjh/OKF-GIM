@@ -215,7 +215,7 @@
 
 <footer><div class="wrap footer-row"><div style="display:flex;align-items:center;gap:14px"><img src="../assets/okf-logo.png" alt="OKF logo" style="width:72px;height:auto" data-cms-image="logo"><div><strong><span class="wordmark-okf">OKF</span> FOOD</strong><br><small>OKF PREMIUM KOREAN GIM · MADE IN KOREA</small></div></div><div>KR · EN · JP · 中文 · B2B INQUIRY</div></div></footer>
 
-<script src="../site-config.js"></script>
+<script src="../site-config.js?v=f1eab63e"></script>
 <script>
 const T={
 ko:{navProducts:"제품",navWhy:"WHY OKF",navEnjoy:"즐기는 법",navQuality:"품질",navGlobal:"글로벌",hero:"좋은 원초에 과한 맛을 더하지 않았습니다.",subline:"가볍고 바삭하게. 한국의 맛 그대로.",ctaProducts:"제품 보기",ctaB2B:"B2B 문의",productsTitle:"한 가지 김, 세 가지 즐거움",productsLede:"체험용부터 가족용, 선물용까지. 먹는 순간과 목적에 맞춰 선택하세요.",tryUse:"도시락 · 간식 · 첫 구매 · 휴대용",shareUse:"가족 식사 · 매일 먹는 김 · 온라인 구매 · 재구매",giftTitle:"OKF 명품 광천김 선물세트",giftUse:"감사의 마음을 전하는 프리미엄 한국 김 선물",artNote:"패키지 이미지는 제공된 디자인 원본을 그대로 사용합니다.",whyTitle:"좋은 김은 기본에서 다릅니다",whyLede:"원초의 품질, 담백한 맛, 바삭한 식감, 믿을 수 있는 제조환경까지.",f1t:"엄선한 한국산 원초",f1p:"좋은 김은 원초부터 다릅니다.",f2p:"과한 짠맛보다 김 본연의 고소함과 바삭함에 집중했습니다.",f3t:"밥반찬에서 간식까지",f3p:"식사와 도시락, 간식으로 폭넓게 즐기세요.",f4t:"믿을 수 있는 제조환경",f4p:"HACCP 제조시설에서 위생과 품질을 관리합니다.",f5p:"한국의 맛을 세계 소비자에게 소개합니다.",enjoyTitle:"매일, 더 다양하게",enjoyLede:"따뜻한 밥 한 그릇부터 가벼운 간식까지.",u1:"따뜻한 밥과",u2:"도시락에",u3:"그대로 바삭하게",u4:"샐러드 토핑",u5:"주먹밥과",qualityTitle:"맛만큼 중요한, 만드는 과정",qualityLede:"광고 문구보다 확인 가능한 품질 정보를 우선합니다.",qualityFacts:"제품과 제조",q1:"한국에서 제조",q2:"한국산 김",q3:"HACCP 제조시설",q4:"체계적인 품질관리",nutrition:"영양·제품 정보",nutritionNote:"아래 수치는 제공된 시험성적서 기준 참고값입니다.",openNutrition:"100g 기준 영양정보 보기",ndNote:"트랜스지방·콜레스테롤·비타민D는 숫자 0이 아닌 ‘불검출’로 기록되었습니다. 실제 판매 전 국가별 라벨과 반드시 일치시켜야 합니다.",globalLede:"하나의 한국 김을 시장별 식문화와 소비 상황에 맞는 메시지로 소개합니다.",galleryTitle:"맛과 순간을 담은 브랜드 이미지",galleryLede:"제품 단독컷부터 식탁 위 활용 장면까지, OKF 광천김의 분위기를 한눈에 보여줍니다.",storyTitle:"한국의 한 끼에서 세계의 스낵으로",storyText:"김은 따뜻한 밥과 함께 먹는 익숙한 반찬이면서, 그대로 가볍게 즐길 수 있는 바삭한 스낵이기도 합니다. OKF는 이 두 가지 매력을 하나의 글로벌 K-Food 경험으로 전합니다.",b2bTitle:"Become an OKF Gim Partner",b2bLede:"수입사, 유통사, 리테일러, 온라인 셀러의 파트너십 문의를 환영합니다.",company:"회사명",country:"국가",name:"담당자",business:"사업유형",market:"목표시장",qty:"예상수량",message:"문의내용",formSuccess:"현재 데모 사이트라 문의 내용은 전송·저장되지 않습니다."},
@@ -241,7 +241,7 @@ document.getElementById("inquiryForm").addEventListener("submit",e=>{
   const fd=new FormData(e.currentTarget);
   const subject=`OKF GIM B2B Inquiry - ${fd.get("company")||""} / ${fd.get("country")||""}`;
   const body=[`Company: ${fd.get("company")||""}`,`Country: ${fd.get("country")||""}`,`Name: ${fd.get("name")||""}`,`Email: ${fd.get("email")||""}`,`WhatsApp: ${fd.get("whatsapp")||""}`,`Business Type: ${fd.get("business")||""}`,`Target Market: ${fd.get("market")||""}`,`Expected Quantity: ${fd.get("qty")||""}`,"",`${fd.get("message")||""}`].join("\n");
-  location.href=`mailto:${encodeURIComponent(cfg.b2bEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  location.href=`mailto:${cfg.b2bEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 applyLang("ko");
 </script>
