@@ -98,7 +98,7 @@
   <div class="wrap nav">
     <a class="brand" href="#home"><img src="../assets/okf-logo.png" alt="" class="brand-mark" data-cms-image="logo"><span class="brand-copy"><span class="wordmark-okf">OKF</span> FOOD<small>PREMIUM KOREAN GIM</small></span></a>
     <nav class="navlinks">
-      <a href="#products" data-t="navProducts"></a><a href="#why" data-t="navWhy"></a><a href="#enjoy" data-t="navEnjoy"></a><a href="#quality" data-t="navQuality"></a><a href="#global" data-t="navGlobal"></a><a href="#b2b">B2B</a>
+      <a href="#products" data-t="navProducts"></a><a href="#why" data-t="navWhy"></a><a href="#enjoy" data-t="navEnjoy"></a><a href="#quality" data-t="navQuality"></a><a href="#global" data-t="navGlobal"></a><a href="#b2b">B2B</a><a href="../food/contact.html">Contact us</a>
     </nav>
     <div class="langs"><button data-lang="ko" class="active">KR</button><button data-lang="en">EN</button><button data-lang="ja">JP</button><button data-lang="zh">中文</button></div>
   </div>
@@ -193,9 +193,15 @@
 <section id="b2b" class="navy">
   <div class="wrap b2b-grid">
     <div><div class="kicker">B2B PARTNERSHIP</div><h2 data-t="b2bTitle" data-cms="b2bTitle"></h2><p class="lede" style="color:#c6d1d9" data-t="b2bLede" data-cms="b2bLede"></p><div class="audience"><div>Importer</div><div>Distributor</div><div>Retailer</div><div>Online Seller</div></div>
-      <div class="downloads"><div class="download">Product Catalog<br><small>Coming soon</small></div><div class="download">Specification Sheet<br><small>Coming soon</small></div><div class="download">Nutrition Facts<br><small>Coming soon</small></div><div class="download">Certificate<br><small>Coming soon</small></div></div>
+      <div class="downloads"><a class="download" href="../food/okf-food-english-brochure.pdf" download>English brochure<br><small>Download PDF ↓</small></a><div class="download">Specification Sheet<br><small>Coming soon</small></div><div class="download">Nutrition Facts<br><small>Coming soon</small></div><div class="download">Certificate<br><small>Coming soon</small></div></div>
     </div>
-    <form id="inquiryForm">
+    <form id="inquiryForm" action="https://formsubmit.co/info@okf-food.com" method="post">
+    <input type="hidden" name="_cc" value="tiumglobal@gmail.com">
+    <input type="hidden" name="_subject" value="OKF FOOD Gwangcheon Gim buyer inquiry">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://www.okf-food.com/food/contact.html?submitted=1#inquiry">
+    <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<input type="hidden" name="Inquiry type" value="Buyer"><input type="hidden" name="Product" value="Gwangcheon Gim">
       <div class="form-grid">
         <div class="field"><label data-t="company"></label><input required name="company"></div>
         <div class="field"><label data-t="country"></label><input required name="country"></div>
@@ -205,7 +211,7 @@
         <div class="field"><label data-t="business"></label><select name="business"><option>Importer</option><option>Distributor</option><option>Retailer</option><option>Online Seller</option></select></div>
         <div class="field"><label data-t="market"></label><input name="market"></div>
         <div class="field"><label data-t="qty"></label><input name="qty"></div>
-        <div class="field full"><label data-t="message"></label><textarea name="message"></textarea></div>
+        <div class="field full"><label data-t="message"></label><textarea name="message" required maxlength="6000"></textarea></div>
       </div>
       <button class="submit" type="submit">CONTACT SALES</button><p id="formStatus" class="mini"></p>
     </form>
@@ -213,7 +219,7 @@
 </section>
 </main>
 
-<footer><div class="wrap footer-row"><div style="display:flex;align-items:center;gap:14px"><img src="../assets/okf-logo.png" alt="OKF logo" style="width:72px;height:auto" data-cms-image="logo"><div><strong><span class="wordmark-okf">OKF</span> FOOD</strong><br><small>OKF PREMIUM KOREAN GIM · MADE IN KOREA</small></div></div><div>KR · EN · JP · 中文 · B2B INQUIRY</div></div></footer>
+<footer><div class="wrap footer-row"><div style="display:flex;align-items:center;gap:14px"><img src="../assets/okf-logo.png" alt="OKF logo" style="width:72px;height:auto" data-cms-image="logo"><div><strong><span class="wordmark-okf">OKF</span> FOOD</strong><br><small>OKF PREMIUM KOREAN GIM · MADE IN KOREA</small></div></div><div><a href="../food/contact.html">Contact us ↗</a><br><small>SU Building, 23, Beobwon-ro 2-gil, Seocho-gu, Seoul, Korea</small></div></div></footer>
 
 <script src="../site-config.js?v=f1eab63e"></script>
 <script>
@@ -233,16 +239,6 @@ function applyLang(l){
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.lang)));
 const v=document.getElementById("heroVideo"), c=document.getElementById("videoControl");
 c.addEventListener("click",()=>{if(v.paused){v.play();c.textContent="Ⅱ";c.setAttribute("aria-label","Pause video")}else{v.pause();c.textContent="▶";c.setAttribute("aria-label","Play video")}});
-document.getElementById("inquiryForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const status=document.getElementById("formStatus");
-  const cfg=window.OKF_SITE_CONFIG||{};
-  if(!cfg.b2bEmail){ status.textContent=T[lang].formSuccess; return; }
-  const fd=new FormData(e.currentTarget);
-  const subject=`OKF GIM B2B Inquiry - ${fd.get("company")||""} / ${fd.get("country")||""}`;
-  const body=[`Company: ${fd.get("company")||""}`,`Country: ${fd.get("country")||""}`,`Name: ${fd.get("name")||""}`,`Email: ${fd.get("email")||""}`,`WhatsApp: ${fd.get("whatsapp")||""}`,`Business Type: ${fd.get("business")||""}`,`Target Market: ${fd.get("market")||""}`,`Expected Quantity: ${fd.get("qty")||""}`,"",`${fd.get("message")||""}`].join("\n");
-  location.href=`mailto:${cfg.b2bEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
 applyLang("ko");
 </script>
 
