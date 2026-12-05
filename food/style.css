@@ -10,3 +10,52 @@
 @media(prefers-reduced-motion:reduce){.foodgrid img{transition:none}}
 .foodgrid a{aspect-ratio:1 / 1.09}.foodgrid img{position:absolute;inset:0}
 @media(max-width:570px){.foodgrid a{aspect-ratio:1.32}}
+
+.wordmark { white-space: nowrap; }
+.wordmark-okf { color: #c51e2b; }
+
+.flavor-index {
+  text-decoration: underline;
+  text-decoration-color: #a8aa96;
+  text-underline-offset: .2em;
+}
+.flavor-gallery {
+  margin: clamp(36px, 5vw, 72px) 0;
+  padding-top: clamp(22px, 3vw, 38px);
+  border-top: 1px solid var(--line);
+}
+.flavor-gallery h2 { margin-bottom: 22px; font-size: clamp(32px, 3.7vw, 52px); }
+.flavor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+.flavor-card { min-width: 0; margin: 0; }
+.flavor-photo {
+  overflow: hidden;
+  background: #f6f0e5;
+  border: 1px solid #e6e1d6;
+  border-radius: 4px;
+}
+.flavor-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.flavor-card h3 { margin: 16px 0 7px; font-size: clamp(23px, 2.3vw, 33px); }
+.flavor-card p { max-width: 36ch; font-size: 15px; }
+.flavor-gallery--single .flavor-grid { grid-template-columns: minmax(0, 1fr); }
+.flavor-gallery--single .flavor-card {
+  display: grid;
+  grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+.flavor-gallery--single .flavor-card h3 { margin-top: 0; }
+@media (max-width: 600px) {
+  .flavor-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .flavor-card, .flavor-gallery--single .flavor-card {
+    display: grid;
+    grid-template-columns: minmax(88px, 32%) minmax(0, 1fr);
+    align-items: center;
+    gap: 15px;
+  }
+  .flavor-card h3 { margin: 0 0 6px; }
+  .flavor-card p { font-size: 14px; line-height: 1.45; }
+}
