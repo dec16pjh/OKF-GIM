@@ -70,6 +70,6 @@ function attachShop(){
   if(actions){const d=document.createElement('div');d.className='product-purchase';d.innerHTML='<a target="_blank" rel="noopener noreferrer" href="'+shopURL.gim+'">쿠팡에서 명품 광천김 구매 ↗</a>';actions.after(d);}
  }
 }
-function init(){switcher();translate();attachShop();keepLanguageLinks();}
+function init(){document.querySelectorAll('[data-lang-block]').forEach(el=>{el.hidden=el.dataset.langBlock!==lang;});switcher();translate();attachShop();keepLanguageLinks();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
