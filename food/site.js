@@ -22,3 +22,12 @@ if (document.documentElement.dataset.home === 'root') {
     window.location.replace('gim/index.html' + window.location.search + window.location.hash);
   }
 }
+
+// Multilingual layer: keep the original English pages and offer Korean content.
+(function () {
+  const file = document.documentElement.dataset.home === 'root' ? 'food/i18n.js' : 'i18n.js';
+  const script = document.createElement('script');
+  script.src = file;
+  script.onerror = () => console.warn('Language layer could not load');
+  document.head.appendChild(script);
+})();
