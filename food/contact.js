@@ -20,9 +20,14 @@
   const selected = Array.from(product.options).find(option => option.dataset.product === slug);
   if (selected) product.value = selected.value;
 
+  const consumerPhone = document.getElementById('consumer-phone-field');
   function updateRole() {
     business.hidden = consumer.checked;
     business.disabled = consumer.checked;
+    if (consumerPhone) {
+      consumerPhone.hidden = !consumer.checked;
+      consumerPhone.querySelectorAll('input').forEach(input => { input.disabled = !consumer.checked; });
+    }
     form.elements._subject.value = consumer.checked
       ? 'OKF FOOD consumer inquiry'
       : 'OKF FOOD buyer inquiry';
