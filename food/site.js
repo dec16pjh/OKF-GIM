@@ -27,7 +27,7 @@ if (document.documentElement.dataset.home === 'root') {
 (function () {
   const file = document.documentElement.dataset.home === 'root' ? 'food/i18n.js' : 'i18n.js';
   const script = document.createElement('script');
-  script.src = file;
+  script.src = file + '?v=20261221-language-fix2';
   script.onerror = () => console.warn('Language layer could not load');
   document.head.appendChild(script);
 })();
